@@ -3,12 +3,10 @@
 __global__ void reverse_array(float* input, int N) {
     // i -> n-1-i
     int id = blockDim.x*blockIdx.x+threadIdx.x;
-    if(id<N){
-        if(N-1-id!=id){
+    if(id<N/2){
             float tmp = input[id];
             input[id]=input[N-1-id];
             input[N-1-id]=tmp;
-        }
     }
 }
 
